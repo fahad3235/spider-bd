@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider BD — মাকড়সা | Spiders of Bangladesh Field Guide</title>
+<meta name="description" content="Offline bilingual EN/বাংলা field guide to 12 spiders of Bangladesh: directory, compare, sighting log, quiz and glossary.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="kicker" data-i18n="kicker">MUSE PROJECT FACTORY · FIELD GUIDE</p>
+      <button id="langBtn" class="lang-btn" type="button">বাংলা</button>
+    </div>
+    <h1><span data-i18n="title">Spider BD</span> <span class="bn-title">মাকড়সা</span></h1>
+    <p class="sub" data-i18n="sub">Twelve spiders you can actually meet in Bangladesh — in gardens, rice fields and ceiling corners. Identify them, log sightings, and leave them in peace: they eat the insects you don't want.</p>
+    <div id="facts" class="facts" aria-label="Key numbers"></div>
+    <p class="safety" data-i18n="safety">Safety: never handle an unknown spider. Use a glass and card to move one outside. This guide is not medical advice — seek care for any worrying bite.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="dirH">
+    <h2 id="dirH" data-i18n="directory">Directory</h2>
+    <div class="controls">
+      <input id="q" type="search" data-i18n-ph="searchPh" placeholder="Search English / বাংলা / scientific name…" aria-label="Search">
+      <select id="habitat" aria-label="Habitat">
+        <option value="all" data-i18n="allHabitats">All habitats</option>
+        <option value="home" data-i18n="habHome">Home</option>
+        <option value="garden" data-i18n="habGarden">Garden</option>
+        <option value="field" data-i18n="habField">Field / crops</option>
+        <option value="forest" data-i18n="habForest">Forest edge</option>
+        <option value="wetland" data-i18n="habWetland">Wetland</option>
+      </select>
+      <select id="web" aria-label="Web type">
+        <option value="all" data-i18n="allWebs">All web types</option>
+        <option value="orb" data-i18n="webOrb">Orb web</option>
+        <option value="sheet" data-i18n="webSheet">Sheet / tangle</option>
+        <option value="funnel" data-i18n="webFunnel">Funnel</option>
+        <option value="none" data-i18n="webNone">No catching web</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="name" data-i18n="sortName">Sort: name</option>
+        <option value="size-desc" data-i18n="sortBig">Sort: largest first</option>
+        <option value="size-asc" data-i18n="sortSmall">Sort: smallest first</option>
+      </select>
+      <label class="check"><input type="checkbox" id="favOnly"> <span data-i18n="favOnly">Favourites only</span></label>
+    </div>
+    <p id="count" class="count" role="status"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden data-i18n="empty">No spider matches. Clear the search or filters.</p>
+    <article id="detail" class="detail" hidden></article>
+  </section>
+
+  <section aria-labelledby="cmpH">
+    <h2 id="cmpH" data-i18n="compare">Compare two spiders</h2>
+    <div class="controls">
+      <select id="cmpA" aria-label="First spider"></select>
+      <select id="cmpB" aria-label="Second spider"></select>
+    </div>
+    <p id="cmpOut" class="panel" role="status"></p>
+  </section>
+
+  <section aria-labelledby="logH">
+    <h2 id="logH" data-i18n="log">Sighting log</h2>
+    <form id="logForm" class="controls">
+      <select id="logSpecies" aria-label="Species"></select>
+      <input id="logPlace" type="text" maxlength="80" data-i18n-ph="placePh" placeholder="Place (e.g. Mirpur balcony)" aria-label="Place">
+      <input id="logDate" type="date" aria-label="Date">
+      <input id="logCount" type="number" min="1" max="999" value="1" aria-label="Count">
+      <button type="submit" class="btn" data-i18n="add">Add sighting</button>
+    </form>
+    <p id="logMsg" class="msg" role="status"></p>
+    <p id="logTotals" class="count"></p>
+    <ul id="logList" class="log-list"></ul>
+  </section>
+
+  <section aria-labelledby="quizH">
+    <h2 id="quizH" data-i18n="quiz">Quiz</h2>
+    <div id="quizBox" class="panel"></div>
+  </section>
+
+  <section aria-labelledby="glossH">
+    <h2 id="glossH" data-i18n="glossary">Glossary</h2>
+    <input id="glossQ" type="search" data-i18n-ph="glossPh" placeholder="Search terms…" aria-label="Search glossary">
+    <div id="glossList" class="gloss"></div>
+  </section>
+
+  <section aria-labelledby="dataH">
+    <h2 id="dataH" data-i18n="yourData">Your data</h2>
+    <p class="count" data-i18n="dataNote">Everything stays in this browser (localStorage). No network requests, no accounts.</p>
+    <div class="controls">
+      <button id="exportBtn" class="btn" type="button" data-i18n="export">Export JSON</button>
+      <label class="btn file-btn"><span data-i18n="import">Import JSON</span><input id="importFile" type="file" accept="application/json" hidden></label>
+      <button id="eraseBtn" class="btn danger" type="button" data-i18n="erase">Erase all</button>
+    </div>
+    <p id="dataMsg" class="msg" role="status"></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p data-i18n="sources">Sources: Biswas (2019) Checklist of the spider fauna of Bangladesh, Bangladesh J. Zool. 47(2):185–227; Banglapedia “Spider”; Rain et al. (2016) Jahangirnagar University campus study. Body lengths are typical adult female approximations for identification help.</p>
+  <p>Spider BD · offline · EN/বাংলা</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
